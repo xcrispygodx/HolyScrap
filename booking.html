@@ -3,70 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book an Appointment — Holy Scrap</title>
-  <meta name="description" content="Book a Holy Scrap junk pickup appointment. Choose your service, date, and arrival window in under a minute." />
-  <link rel="icon" href="assets/logo-emblem.png" />
+  <title>Book a Pickup — Holy Scrap</title>
+  <meta name="description" content="Book a Holy Scrap junk car pickup. Cash for junk cars in San Antonio. Title or no title, no problem." />
+  <link rel="icon" href="assets/logo-dj-wings.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html" aria-label="Holy Scrap home">
-        <img src="assets/logo-emblem.png" alt="Holy Scrap emblem" class="brand__mark" />
+        <img src="assets/logo-dj-wings.png" alt="Holy Scrap logo" class="brand__mark" />
         <span class="brand__name">Holy Scrap</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="index.html#services">Services</a>
-        <a href="index.html#why">Why Us</a>
-        <a href="index.html#process">How It Works</a>
+        <a href="index.html#buy">What We Buy</a>
+        <a href="index.html#how">How It Works</a>
+        <a href="index.html#area">Service Area</a>
       </nav>
       <a href="booking.html" class="btn btn--gold nav__cta">Book a Pickup</a>
     </div>
   </header>
 
-  <main class="booking">
-    <div class="container booking__inner">
-      <div class="booking__intro">
+  <main class="booking" style="padding: 4rem 0;">
+    <div class="container">
+      <div class="section-head" style="max-width: 38rem; margin-bottom: 2rem;">
         <p class="eyebrow">Appointments</p>
-        <h1 class="booking__title">Book your pickup</h1>
-        <p class="booking__lead">
-          Tell us what needs to go and when. We'll confirm by text and give you an
-          upfront price before the crew arrives. No payment is collected until the
-          job is done.
-        </p>
-        <img src="assets/logo-emblem.png" alt="Holy Scrap seal" class="booking__seal" />
+        <h2 class="section-title">Book Your Pickup</h2>
+        <p class="muted">Tell us what needs to go and when. We&rsquo;ll confirm by text and give you an upfront price before we arrive.</p>
       </div>
-
-      <form class="booking__form" id="booking-form" novalidate>
+      <form class="booking__form" id="booking-form" novalidate style="max-width: 34rem;">
         <fieldset class="fs">
           <legend>1. What are we hauling?</legend>
           <div class="choice-grid">
             <label class="choice">
-              <input type="radio" name="service" value="Furniture & Mattresses" required />
-              <span>Furniture &amp; Mattresses</span>
+              <input type="radio" name="service" value="Junk Car" required />
+              <span>Junk Car</span>
             </label>
             <label class="choice">
-              <input type="radio" name="service" value="Appliances" />
-              <span>Appliances</span>
+              <input type="radio" name="service" value="Truck or SUV" />
+              <span>Truck or SUV</span>
             </label>
             <label class="choice">
-              <input type="radio" name="service" value="Yard & Green Waste" />
-              <span>Yard &amp; Green Waste</span>
-            </label>
-            <label class="choice">
-              <input type="radio" name="service" value="Construction Debris" />
-              <span>Construction Debris</span>
-            </label>
-            <label class="choice">
-              <input type="radio" name="service" value="Garage & Estate Cleanout" />
-              <span>Garage / Estate Cleanout</span>
-            </label>
-            <label class="choice">
-              <input type="radio" name="service" value="Other / Not Sure" />
-              <span>Other / Not Sure</span>
+              <input type="radio" name="service" value="Other" />
+              <span>Other</span>
             </label>
           </div>
         </fieldset>
@@ -120,12 +102,8 @@
 
         <p class="form-error" id="form-error" role="alert" hidden></p>
 
-        <button type="submit" class="btn btn--gold btn--lg btn--block">
-          Request Appointment
-        </button>
-        <p class="form-foot">
-          No payment now. We'll confirm your window and price by text first.
-        </p>
+        <button type="submit" class="btn btn--gold btn--lg btn--block">Request Appointment</button>
+        <p class="form-foot">No payment now. We&rsquo;ll confirm your window and price by text first.</p>
       </form>
     </div>
   </main>
@@ -133,10 +111,6 @@
   <footer class="site-footer">
     <div class="container footer__bottom">
       <p>&copy; <span id="year"></span> Holy Scrap. All rights reserved.</p>
-      <nav class="footer__nav">
-        <a href="index.html">Home</a>
-        <a href="payment.html">Pay a Balance</a>
-      </nav>
     </div>
   </footer>
 

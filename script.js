@@ -1,5 +1,6 @@
-// Holy Scrap — Retro Build
+// Holy Scrap — simple front-end
 (function () {
   "use strict";
-  console.log("Holy Scrap — retro build ready");
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
