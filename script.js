@@ -1,5 +1,5 @@
-// Don Jesus Holy Scrap — front-end interactions
+// Holy Scrap — Retro Build
 (function () {
   "use strict";
-  console.log("Don Jesus Holy Scrap — ready");
+  console.log("Holy Scrap — retro build ready");
 })();
