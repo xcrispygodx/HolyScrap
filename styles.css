@@ -1,6 +1,7 @@
 /* ============================================================
-   Holy Scrap — Clean Image-First Theme
+   Holy Scrap — Simple Clean Theme
    Palette: near-black #0a0705, espresso surfaces, rich gold
+   Images at natural aspect ratio — no cropping, no stretching
    ============================================================ */
 :root {
   --bg: #0a0705;
@@ -40,7 +41,7 @@ h1, h2, h3, h4 {
 
 p { margin: 0 0 1rem; }
 a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 
 .container {
   width: 100%;
@@ -128,41 +129,24 @@ img { max-width: 100%; display: block; }
 .nav__links a { transition: color 0.15s ease; }
 .nav__links a:hover { color: var(--gold-2); }
 
-/* ---------- Frame (no cropping — object-fit contain) ---------- */
-.frame {
-  position: relative;
+/* ---------- Hero — image at natural size, text below ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero-inner { padding: 4rem 0 5rem; }
+.hero-image {
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
-.frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-}
-
-/* ---------- Hero — portrait image + text ---------- */
-.hero { position: relative; overflow: hidden; }
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-  padding: 5rem 0 6rem;
-}
-.hero-art { order: -1; }
-.frame--hero {
-  aspect-ratio: 2 / 3; /* holyscrap.jpeg is 832x1248 */
-  width: 100%;
-}
+.hero-image img { width: 100%; height: auto; }
+.hero-copy { text-align: center; }
 .hero-title { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 1rem; }
-.hero-lead { font-size: 1.1rem; color: var(--muted); max-width: 34rem; margin-bottom: 1.5rem; }
-.hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-.trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; color: var(--muted-2); font-size: 0.9rem; }
+.hero-lead { font-size: 1.1rem; color: var(--muted); max-width: 42rem; margin: 0 auto 1.5rem; }
+.hero-actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; justify-content: center; color: var(--muted-2); font-size: 0.9rem; }
 .trust li { position: relative; padding-left: 1.1rem; }
 .trust li::before {
   content: ""; position: absolute; left: 0; top: 0.55em;
@@ -176,7 +160,7 @@ img { max-width: 100%; display: block; }
 .section-head { text-align: center; max-width: 42rem; margin: 0 auto 3rem; }
 .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
 
-/* ---------- Cards (no images — clean text only) ---------- */
+/* ---------- Cards (text only, no images — no repetition) ---------- */
 .grid { display: grid; gap: 1.25rem; }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
 .card {
@@ -190,12 +174,8 @@ img { max-width: 100%; display: block; }
 .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
 .card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
 
-/* ---------- Step cards — landscape images (16:9) ---------- */
-.step-wrap {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
+/* ---------- Step cards — landscape images at natural 16:9 ---------- */
+.step-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .step-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -205,23 +185,15 @@ img { max-width: 100%; display: block; }
   display: flex;
   flex-direction: column;
 }
-.step-img {
-  aspect-ratio: 16 / 9; /* scrap-to-cash.jpg and service-area.jpg are 1280x720 */
+.step-image {
+  width: 100%;
+  max-height: 200px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: var(--surface-2);
 }
-.step-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.step-copy {
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-}
+.step-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.step-copy { padding: 1.5rem; display: flex; flex-direction: column; }
 .step-num {
   font-family: "Rajdhani", serif;
   font-weight: 700;
@@ -233,25 +205,18 @@ img { max-width: 100%; display: block; }
 .step-copy h3 { font-size: 1rem; margin-bottom: 0.4rem; }
 .step-copy p { color: var(--muted); margin: 0; font-size: 0.9rem; }
 
-/* ---------- Service Area — landscape image (16:9) ---------- */
-.area-wrap {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-.area-img img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center;
+/* ---------- Service Area — landscape image at natural size ---------- */
+.area-image {
+  max-width: 700px;
+  margin: 0 auto 2rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  overflow: hidden;
+  background: var(--surface);
 }
-.area-copy h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 0.75rem; }
-.area-copy p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; max-width: 32rem; }
+.area-image img { width: 100%; height: auto; }
+.container-inner { text-align: center; max-width: 42rem; margin: 0 auto; }
 
 /* ---------- CTA ---------- */
 .cta {
@@ -287,22 +252,14 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero-inner,
-  .grid--3,
-  .step-wrap,
-  .area-wrap,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero-inner { padding-top: 3.5rem; padding-bottom: 3.5rem; }
-  .hero-actions, .trust { justify-content: center; }
-  .hero-lead { margin-inline: auto; }
-  .frame--hero { aspect-ratio: 2 / 3; width: min(100%, 300px); margin: 0 auto; }
+  .grid--3 { grid-template-columns: 1fr; }
+  .step-wrap { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-image { max-width: 100%; }
+  .area-image { max-width: 100%; }
 }
 @media (max-width: 600px) {
   .hero-actions { flex-direction: column; }
   .btn--lg { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; }
-  .area-wrap { gap: 1.5rem; }
 }
