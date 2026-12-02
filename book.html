@@ -1,33 +1,52 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Book a Pickup — Holy Scrap</title></head><body>
-<header><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo-dj-wings.png" alt="">Holy Scrap</a><nav><a href="index.html#buy">What we buy</a><a href="index.html#how">How it works</a><a href="index.html#area">Service area</a><a href="pay.html">Pay</a><a class="btn" href="book.html">Book pickup</a></nav></div></header>
-<main class="page"><div class="wrap"><h1 style="font-size:2.4rem">Book a free pickup</h1>
-<p class="note" style="max-width:36em">Fill this out and our crew will contact you with an offer. Prefer to talk? <a href="tel:2107489759">Call 210-748-9759</a>.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Book Now — Holy Scrap</title></head><body>
+<header><div class="wrap"><a class="brand millennium" href="index.html"><img src="assets/logo-dj-wings.png" alt=""><span class="millennium-item"><span class="millennium-eye"></span></span>Holy Scrap</a><nav><a href="index.html#buy">Junk Cars</a><a href="index.html#remove">Junk Removal</a><a href="index.html#labor">Hire a Crew</a><a href="index.html#roller">Roller Rental</a><a href="index.html#how">How it works</a><a href="index.html#area">Service area</a><a href="pay.html">Pay</a><a class="btn" href="book.html">Book Now</a></nav></div></header>
+<main class="page"><div class="wrap"><h1 style="font-size:2.4rem">Book Your Service</h1>
+<p class="note" style="max-width:36em">Junk cars for cash, junk removal, crew labor, or flatbed roller rental &mdash; we&rsquo;ll contact you with an offer or quote. Prefer to talk? <a href="tel:2107489759">Call 210-748-9759</a>.</p>
 <div class="panel"><form id="f" novalidate>
 <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-<input type="hidden" name="subject" value="New Holy Scrap pickup request">
+<input type="hidden" name="subject" value="New Holy Scrap booking request">
 <input type="hidden" name="from_name" value="Holy Scrap Website">
 <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row"><label>Your name<input name="name" required autocomplete="name"></label>
 <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label></div>
 <label>Email <small>(optional)</small><input name="email" type="email" autocomplete="email"></label>
-<div class="row"><label>Vehicle year<input name="year" inputmode="numeric" maxlength="4" required></label>
-<label>Make and model<input name="vehicle" placeholder="Ford F-150" required></label></div>
-<div class="row"><label>Condition<select name="condition" required><option value="">Choose one</option><option>Runs and drives</option><option>Starts, doesn’t drive</option><option>Won’t start</option><option>Wrecked</option><option>Flooded</option></select></label>
-<label>Title<select name="title" required><option value="">Choose one</option><option>I have the title</option><option>No title</option><option>Not sure</option></select></label></div>
+<div class="row"><label>Service needed<select name="service" id="service" required><option value="">Choose one</option><option value="junk-car">Junk Car &mdash; Cash Offer</option><option value="junk-removal">Junk Removal &mdash; Haul Away</option><option value="roller-rental">Flatbed Roller Rental</option><option value="labor">Hire a Crew &mdash; Labor</option></select></label>
+<label>When do you need it?<select name="when" required><option value="">Choose one</option><option>ASAP</option><option>Within a week</option><option>Flexible</option></select></label></div>
+<div id="car-fields">
+<div class="row"><label>Vehicle year<input name="year" inputmode="numeric" maxlength="4"></label>
+<label>Make and model<input name="vehicle" placeholder="Ford F-150"></label></div>
+<div class="row"><label>Condition<select name="condition"><option value="">Choose one</option><option>Runs and drives</option><option>Starts, doesn&rsquo;t drive</option><option>Won&rsquo;t start</option><option>Wrecked</option><option>Flooded</option></select></label>
+<label>Title<select name="title"><option value="">Choose one</option><option>I have the title</option><option>No title</option><option>Not sure</option></select></label></div>
+</div>
+<div id="removal-fields" style="display:none">
+<label>What needs to go?<textarea name="items" rows="3" placeholder="Furniture, appliances, yard waste, construction debris, garage cleanout, etc."></textarea></label>
+</div>
+<div id="roller-fields" style="display:none">
+<div class="row"><label>What are you renting?<select name="equipment"><option value="">Choose one</option><option>Flatbed trailer</option><option>Industrial roller / dolly</option><option>Both</option></select></label>
+<label>Rental length<select name="length"><option value="">Choose one</option><option>Day</option><option>Week</option><option>Month</option></select></label></div>
+</div>
+<div id="labor-fields" style="display:none">
+<div class="row"><label>How many crew members?<select name="crew"><option value="1">One laborer</option><option value="2">Two laborers</option><option value="3">Three laborers</option><option value="4">Four or more</option></select></label>
+<label>How many hours?<select name="hours"><option value="">Choose one</option><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>Full day (8 hours)</option></select></label></div>
+<label>What will the crew be doing?<textarea name="labor-notes" rows="3" placeholder="Loading junk, cleanup, moving items, etc."></textarea></label>
+</div>
 <div class="row"><label>Pickup address or ZIP<input name="address" required autocomplete="street-address"></label>
 <label>Best time<select name="time"><option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
-<label>Anything else? <small>(missing parts, gate code, etc.)</small><textarea name="notes" rows="3"></textarea></label>
-<button class="btn" type="submit" id="go">Send pickup request</button>
+<label>Anything else? <small>(missing parts, gate code, access notes, etc.)</small><textarea name="notes" rows="3"></textarea></label>
+<button class="btn" type="submit" id="go">Send Request</button>
 <div id="m" class="msg" role="status"></div></form></div></div></main>
-<footer><div class="wrap"><div><strong>Holy Scrap</strong><br>The Don of Scrap · San Antonio, TX</div><div><a href="tel:2107489759">210-748-9759</a><br>Call or text anytime</div><div><a href="book.html">Book a pickup</a><br><a href="pay.html">Pay online</a></div></div><div class="wrap" style="margin-top:14px">© 2026 Holy Scrap</div></footer><div class="callbar"><a class="btn" href="tel:2107489759">Call now</a><a class="btn alt" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="book.html">Book pickup</a></div>
+<footer><div class="wrap"><div><strong>Holy Scrap</strong><br>The Don of Scrap &middot; San Antonio, TX</div><div><a href="#buy">Junk Cars</a><br><a href="#remove">Junk Removal</a><br><a href="#labor">Hire a Crew</a><br><a href="#roller">Roller Rental</a></div><div><a href="tel:2107489759">210-748-9759</a><br>Call or text anytime</div><div><a href="book.html">Book Now</a><br><a href="pay.html">Pay Online</a></div></div><div class="wrap" style="margin-top:14px">© 2026 Holy Scrap</div></footer><div class="callbar"><a class="btn" href="tel:2107489759">Call now</a><a class="btn alt" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="book.html">Book Now</a></div>
 <script>
+const service=document.getElementById('service'),car=document.getElementById('car-fields'),removal=document.getElementById('removal-fields'),roller=document.getElementById('roller-fields'),labor=document.getElementById('labor-fields');
+function toggle(){car.style.display='none';removal.style.display='none';roller.style.display='none';labor.style.display='none';if(service.value==='junk-car')car.style.display='block';if(service.value==='junk-removal')removal.style.display='block';if(service.value==='roller-rental')roller.style.display='block';if(service.value==='labor')labor.style.display='block';}
+service.addEventListener('change',toggle);
 const f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
 f.addEventListener('submit',async e=>{e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return}
 go.disabled=true;go.textContent='Sending…';m.className='msg';
 try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
 const d=await r.json();if(!d.success)throw 0;
-f.reset();m.className='msg ok';m.textContent='Request sent. We’ll contact you shortly with your offer.'}
-catch(x){m.className='msg err';m.textContent='That didn’t send. Please call or text 210-748-9759 instead.'}
-go.disabled=false;go.textContent='Send pickup request'});
+f.reset();m.className='msg ok';m.textContent='Request sent. We&rsquo;ll contact you shortly.'}
+catch(x){m.className='msg err';m.textContent='That didn&rsquo;t send. Please call or text 210-748-9759 instead.'}
+go.disabled=false;go.textContent='Send Request'});
 </script></body></html>
