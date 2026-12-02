@@ -1,42 +1,86 @@
 :root{--bg:#0a0a12;--card:#141422;--card-2:#1e1e32;--ink:#e8eaf2;--muted:#9ca3af;--gold:#ffd700;--gold-d:#b8860b;--purple:#4b0082;--purple-d:#3a0066;--blue:#1e3a8a;--line:rgba(255,215,0,0.15);--r:10px}
 @media(prefers-color-scheme:dark){:root{--bg:#0a0a12;--card:#141422;--card-2:#1e1e32;--ink:#e8eaf2;--muted:#9ca3af;--line:rgba(255,215,0,0.15)}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:76px;overflow-x:hidden}
 h1,h2,h3{font-family:Rockwell,"Roboto Slab","Courier New",Georgia,serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:clamp(2.3rem,6vw,3.9rem);font-weight:800}h2{font-size:clamp(1.7rem,4vw,2.4rem)}h3{font-size:1.2rem}
 a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-header{background:var(--card);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+
+/* ---------- Yu-Gi-Oh decorative field ---------- */
+.duel-field{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.duel-field::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(255,215,0,0.03) 40px,rgba(255,215,0,0.03) 80px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(255,215,0,0.03) 40px,rgba(255,215,0,0.03) 80px);opacity:0.5}
+.duel-field::after{content:"";position:absolute;inset:-20% -20%;background:radial-gradient(circle at 50% 50%,rgba(75,0,130,0.15) 0%,transparent 60%),radial-gradient(circle at 20% 30%,rgba(255,215,0,0.08) 0%,transparent 40%),radial-gradient(circle at 80% 70%,rgba(30,58,138,0.1) 0%,transparent 40%);animation:pulse 10s ease-in-out infinite alternate}
+@keyframes pulse{0%{transform:scale(1);opacity:0.6}100%{transform:scale(1.15);opacity:0.9}}
+.shadow-realm{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,transparent 0%,rgba(10,10,18,0.9) 70%,#0a0a12 100%);z-index:-1;pointer-events:none}
+
+/* ---------- Millennium shapes ---------- */
+.millennium{position:relative;overflow:hidden}
+.millennium::before{content:"";position:absolute;top:-10px;right:-10px;width:60px;height:60px;clip-path:polygon(50% 0%,0% 100%,100% 100%);background:linear-gradient(135deg,var(--gold),var(--gold-d));z-index:0;opacity:0.9}
+.millennium::after{content:"👁";position:absolute;top:-5px;right:-5px;width:20px;height:20px;background:var(--gold);color:#0a0a12;border-radius:50%;font-size:12px;display:grid;place-items:center;z-index:2;opacity:0.9;animation:blink 3s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:0.9}50%{opacity:0.4}}
+.millennium-item{position:absolute;top:20px;right:20px;width:28px;height:28px;clip-path:polygon(50% 0%,0% 100%,100% 100%);background:var(--gold);opacity:0.95;z-index:1}
+.millennium-eye{position:absolute;width:16px;height:16px;background:#0a0a12;border-radius:50%;top:6px;left:6px;z-index:2;box-shadow:0 0 8px var(--gold)}
+
+/* ---------- Card frame (Yu-Gi-Oh card style) ---------- */
+.card-frame{position:relative;border:3px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,var(--card),var(--card-2));overflow:hidden}
+.card-frame::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card-frame::after{content:"";position:absolute;bottom:0;left:0;right:0;height:6px;background:linear-gradient(90deg,transparent,var(--gold-d),transparent)}
+.card-corner{position:absolute;width:20px;height:20px;border:3px solid var(--gold)}
+.card-corner.tl{top:-3px;left:-3px;border-right:0;border-bottom:0}
+.card-corner.tr{top:-3px;right:-3px;border-left:0;border-bottom:0}
+.card-corner.bl{bottom:-3px;left:-3px;border-right:0;border-top:0}
+.card-corner.br{bottom:-3px;right:-3px;border-left:0;border-top:0}
+
+/* ---------- Header ---------- */
+header{background:var(--card);color:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.25rem Rockwell,"Roboto Slab",Georgia,serif;text-decoration:none}
 .brand img{height:40px;width:auto}
 nav{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:.95rem;color:var(--muted)}
 nav a:hover{color:var(--gold);background:rgba(255,215,0,0.08)}
-.btn{display:inline-block;background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1a1400;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:var(--r);border:0;font-size:1rem;cursor:pointer;min-height:48px}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold)}.btn.alt:hover{background:rgba(255,215,0,0.1);color:var(--gold)}.btn.cash{background:var(--purple)}.btn.cash:hover{filter:brightness(1.1)}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1a1400;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:var(--r);border:0;font-size:1rem;cursor:pointer;min-height:48px;position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 30%,rgba(255,255,255,0.4) 50%,transparent 70%);transform:translateX(-100%);transition:transform 0.6s}
+.btn:hover::before{transform:translateX(100%)}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold)}.btn.alt:hover{background:rgba(255,215,0,0.1);color:var(--gold)}.btn.cash{background:linear-gradient(180deg,var(--purple),var(--purple-d));color:#fff}.btn.cash:hover{filter:brightness(1.1)}
 header .btn{padding:10px 18px;min-height:44px}
-.hero{padding:48px 0 56px}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+
+/* ---------- Hero ---------- */
+.hero{padding:48px 0 56px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em}
-.hero img{width:100%;height:auto;max-height:none;object-fit:contain;border-radius:var(--r);display:block;margin:0 auto}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero img{width:100%;height:auto;max-height:none;object-fit:contain;border-radius:var(--r);display:block;margin:0 auto;box-shadow:0 0 40px rgba(255,215,0,0.2)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+/* ---------- Sections ---------- */
 .facts{background:var(--card);color:#fff;border-block:1px solid var(--line)}.facts ul{list-style:none;margin:0;padding:18px 0;display:flex;flex-wrap:wrap;gap:10px 36px;font-weight:600}
 .facts li:before{content:"✓ ";color:var(--gold)}
-section{padding:60px 0}section.tint{background:var(--card-2);border-block:1px solid var(--line)}
+section{padding:60px 0;position:relative}
+section.tint{background:var(--card-2);border-block:1px solid var(--line)}
+section::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:1}
 .buy{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:24px}
-.buy div{padding:18px 0;border-top:1px solid var(--line)}.buy p{margin:0;color:var(--muted)}
+.buy div{padding:18px 0;border-top:1px solid var(--line);position:relative}
+.buy div::before{content:"";position:absolute;left:0;top:18px;width:4px;height:20px;background:var(--gold);border-radius:2px}
+.buy p{margin:0;color:var(--muted)}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.steps img,.area img{width:100%;height:auto;max-height:none;border-radius:var(--r);object-fit:contain;display:block;margin:0 auto}
+.steps img,.area img{width:100%;height:auto;max-height:none;border-radius:var(--r);object-fit:contain;display:block;margin:0 auto;box-shadow:0 0 30px rgba(75,0,130,0.3)}
 ol.s{list-style:none;counter-reset:n;margin:0;padding:0}
-ol.s li{counter-increment:n;padding:0 0 22px 60px;position:relative}
-ol.s li:before{content:counter(n);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1a1400;display:grid;place-items:center;font:800 1.2rem Rockwell,Georgia,serif}
+ol.s li{counter-increment:n;padding:0 0 22px 70px;position:relative}
+ol.s li:before{content:counter(n);position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1a1400;display:grid;place-items:center;font:800 1.3rem Rockwell,Georgia,serif;box-shadow:0 0 20px rgba(255,215,0,0.5)}
 ol.s p{margin:0;color:var(--muted)}
 .area{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.cta{background:linear-gradient(180deg,var(--purple),var(--purple-d));color:#fff;text-align:center}
+
+/* ---------- CTA ---------- */
+.cta{background:linear-gradient(180deg,var(--purple),var(--purple-d));color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%25%22 height=%22100%25%22><path d=%22M0 0 L100 100 M100 0 L0 100%22 stroke=%22%23ffd700%22 stroke-width=%221%22 opacity=%220.05%22/></svg>');opacity:0.3;pointer-events:none}
 .cta .btn{background:#fff;color:#1a1400}.cta .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+/* ---------- Footer ---------- */
 footer{background:var(--card);color:#a3b0ba;padding:36px 0;font-size:.95rem;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--ink)}footer a:hover{color:var(--gold)}
-.page{padding:44px 0 60px}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;max-width:720px}
+.page{padding:44px 0 60px}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;max-width:720px;position:relative}
+.panel::before{content:"";position:absolute;top:-3px;left:-3px;right:-3px;height:3px;background:linear-gradient(90deg,var(--purple),var(--gold),var(--purple))}
 form{display:grid;gap:18px}.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 label{display:grid;gap:6px;font-weight:600;font-size:.95rem}label small{font-weight:400;color:var(--muted)}
 input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card-2);color:var(--ink);width:100%;min-height:48px}
@@ -46,5 +90,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 .note{color:var(--muted);font-size:.92rem}
 .callbar{position:fixed;inset:auto 0 0 0;background:var(--card);padding:10px 16px;display:none;gap:10px;z-index:6;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .callbar a{flex:1;text-align:center}
+
+/* ---------- Responsive ---------- */
 @media(max-width:800px){.hero .wrap,.steps,.area,.row,.buy{grid-template-columns:1fr}.hero img{height:auto;order:-1}nav a:not(.btn){display:none}.callbar{display:flex}header .btn{display:none}section{padding:44px 0}}
 @media(min-width:801px){body{padding-bottom:0}}
