@@ -8,10 +8,12 @@
 <button class="btn cash" type="submit">Continue to secure payment</button></form></div></div></main>
 <footer><div class="wrap"><div><strong>Holy Scrap</strong><br>The Don of Scrap · San Antonio, TX</div><div><a href="tel:2107489759">210-748-9759</a><br>Call or text anytime</div><div><a href="#buy">Junk Cars</a><br><a href="#remove">Junk Removal</a><br><a href="#labor">Hire a Crew</a><br><a href="#roller">Roller Rental</a><br><a href="book.html">Book Now</a><br><a href="pay.html">Pay Online</a></div></div><div class="wrap" style="margin-top:14px">© 2026 Holy Scrap</div></footer><div class="callbar"><a class="btn" href="tel:2107489759">Call now</a><a class="btn alt" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="book.html">Book Now</a></div>
 <script>
-// Paste your Stripe Payment Link below (Stripe Dashboard > Payment Links).
-const STRIPE_PAYMENT_LINK='https://buy.stripe.com/YOUR_PAYMENT_LINK';
-document.getElementById('p').addEventListener('submit',e=>{e.preventDefault();
-const em=document.getElementById('em');if(!em.checkValidity()){em.reportValidity();return}
-location.href=STRIPE_PAYMENT_LINK+'?prefilled_email='+encodeURIComponent(em.value)});
+const API_BASE = 'https://your-backend.onrender.com';
 document.getElementById('inv').textContent=localStorage.getItem('hs_invoice')||'–';
+document.getElementById('p').addEventListener('submit',async e=>{e.preventDefault();
+const em=document.getElementById('em');if(!em.checkValidity()){em.reportValidity();return}
+const inv=localStorage.getItem('hs_invoice')||'';
+try{const r=await fetch(`${API_BASE}/api/stripe/checkout`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em.value,invoice_number:inv})});
+const d=await r.json();if(d.url)location.href=d.url;else throw 0;
+}catch(x){alert('Could not start payment. Call or text 210-748-9759.');}}
 </script></body></html>

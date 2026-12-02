@@ -3,9 +3,6 @@
 <main class="page"><div class="wrap"><h1 style="font-size:2.4rem">Book Your Service</h1>
 <p class="note" style="max-width:36em">Junk cars for cash, junk removal, crew labor, or flatbed roller rental &mdash; we&rsquo;ll contact you with an offer or quote. Prefer to talk? <a href="tel:2107489759">Call 210-748-9759</a>.</p>
 <div class="panel"><form id="f" novalidate>
-<input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-<input type="hidden" name="subject" value="New Holy Scrap booking request">
-<input type="hidden" name="from_name" value="Holy Scrap Website">
 <input type="hidden" name="invoice_number" id="invoice_number">
 <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row"><label>Your name<input name="name" required autocomplete="name"></label>
@@ -38,22 +35,23 @@
 <div id="m" class="msg" role="status"></div></form></div></div></main>
 <footer><div class="wrap"><div><strong>Holy Scrap</strong><br>The Don of Scrap &middot; San Antonio, TX</div><div><a href="#buy">Junk Cars</a><br><a href="#remove">Junk Removal</a><br><a href="#labor">Hire a Crew</a><br><a href="#roller">Roller Rental</a></div><div><a href="tel:2107489759">210-748-9759</a><br>Call or text anytime</div><div><a href="book.html">Book Now</a><br><a href="pay.html">Pay Online</a></div></div><div class="wrap" style="margin-top:14px">© 2026 Holy Scrap</div></footer><div class="callbar"><a class="btn" href="tel:2107489759">Call now</a><a class="btn alt" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="book.html">Book Now</a></div>
 <script>
+const API_BASE = 'https://your-backend.onrender.com';
 const service=document.getElementById('service'),car=document.getElementById('car-fields'),removal=document.getElementById('removal-fields'),roller=document.getElementById('roller-fields'),labor=document.getElementById('labor-fields');
 function toggle(){car.style.display='none';removal.style.display='none';roller.style.display='none';labor.style.display='none';if(service.value==='junk-car')car.style.display='block';if(service.value==='junk-removal')removal.style.display='block';if(service.value==='roller-rental')roller.style.display='block';if(service.value==='labor')labor.style.display='block';}
 service.addEventListener('change',toggle);
 const f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
 const TO='2107489759';
-const INV_PREFIX='HS';
-function genInvoice(){const d=new Date();const yy=String(d.getFullYear()).slice(-2);const mm=String(d.getMonth()+1).padStart(2,'0');const dd=String(d.getDate()).padStart(2,'0');const r=Math.floor(Math.random()*9000+1000).toString();return `${INV_PREFIX}-${yy}${mm}${dd}-${r}`;}
-const inv=genInvoice();document.getElementById('invoice_number').value=inv;localStorage.setItem('hs_invoice',inv);
 function smsBody(){const fd=new FormData(f);const o=Object.fromEntries(fd);let b='New Holy Scrap booking request\n\n';b+='Name: '+o.name+'\nPhone: '+o.phone+'\nEmail: '+(o.email||'-')+'\nService: '+o.service+'\nWhen: '+o.when+'\nAddress/ZIP: '+o.address+'\nBest time: '+o.time+'\nNotes: '+(o.notes||'-')+'\n';if(o.year)b+='Vehicle: '+o.year+' '+o.vehicle+'\nCondition: '+o.condition+'\nTitle: '+o.title+'\n';if(o.items)b+='Items: '+o.items+'\n';if(o.equipment)b+='Equipment: '+o.equipment+'\nLength: '+o.length+'\n';if(o.crew)b+='Crew: '+o.crew+'\nHours: '+o.hours+'\nLabor notes: '+(o['labor-notes']||'-')+'\n';return b;}
 f.addEventListener('submit',async e=>{e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return}
 go.disabled=true;go.textContent='Sending…';m.className='msg';
-try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
-const d=await r.json();if(!d.success)throw 0;
+try{const r=await fetch(`${API_BASE}/api/bookings`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+const d=await r.json();if(!d.ok)throw 0;
+const inv=d.invoice_number;
+document.getElementById('invoice_number').value=inv;
+localStorage.setItem('hs_invoice',inv);
 f.reset();m.className='msg ok';m.textContent='Request sent (Invoice '+inv+'). We&rsquo;ll contact you shortly.'
-const url='sms:+1'+TO+'?body='+encodeURIComponent(smsBody());try{window.open(url,'_blank');}catch(x){}}
+if(d.sms_sent){const url='sms:+1'+TO+'?body='+encodeURIComponent('Holy Scrap booking — Invoice '+inv+'. Reply to confirm.');try{window.open(url,'_blank');}catch(x){}}
 catch(x){m.className='msg err';m.textContent='That didn&rsquo;t send. Please call or text 210-748-9759 instead.'}
 go.disabled=false;go.textContent='Send Request'});
 </script></body></html>
