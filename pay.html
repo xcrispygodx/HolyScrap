@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Pay Online — Holy Scrap</title></head><body>
 <header><div class="wrap"><a class="brand millennium" href="index.html"><img src="assets/logo-dj-wings.png" alt=""><span class="millennium-item"><span class="millennium-eye"></span></span>Holy Scrap</a><nav><a href="index.html#buy">Junk Cars</a><a href="index.html#remove">Junk Removal</a><a href="index.html#labor">Hire a Crew</a><a href="index.html#roller">Roller Rental</a><a href="index.html#how">How it works</a><a href="index.html#area">Service area</a><a href="pay.html">Pay</a><a class="btn" href="book.html">Book Now</a></nav></div></header>
 <main class="page"><div class="wrap"><h1 style="font-size:2.4rem">Pay online</h1>
-<p class="note" style="max-width:36em">Secure card payments are handled by Stripe. Holy Scrap never sees or stores your card details.</p>
+<p class="note" style="max-width:36em">Secure card payments are handled by Stripe. Holy Scrap never sees or stores your card details.<br><strong>Invoice:</strong> <span id="inv">–</span></p>
 <div class="panel"><form id="p" novalidate>
 <label>Email for your receipt<input id="em" type="email" autocomplete="email" required></label>
 <p class="note">On the next page you’ll enter the amount and card details, then Stripe emails your receipt.</p>
@@ -13,4 +13,5 @@ const STRIPE_PAYMENT_LINK='https://buy.stripe.com/YOUR_PAYMENT_LINK';
 document.getElementById('p').addEventListener('submit',e=>{e.preventDefault();
 const em=document.getElementById('em');if(!em.checkValidity()){em.reportValidity();return}
 location.href=STRIPE_PAYMENT_LINK+'?prefilled_email='+encodeURIComponent(em.value)});
+document.getElementById('inv').textContent=localStorage.getItem('hs_invoice')||'–';
 </script></body></html>
