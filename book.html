@@ -41,12 +41,15 @@ const service=document.getElementById('service'),car=document.getElementById('ca
 function toggle(){car.style.display='none';removal.style.display='none';roller.style.display='none';labor.style.display='none';if(service.value==='junk-car')car.style.display='block';if(service.value==='junk-removal')removal.style.display='block';if(service.value==='roller-rental')roller.style.display='block';if(service.value==='labor')labor.style.display='block';}
 service.addEventListener('change',toggle);
 const f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
+const TO='2107489759';
+function smsBody(){const fd=new FormData(f);const o=Object.fromEntries(fd);let b='New Holy Scrap booking request\n\n';b+='Name: '+o.name+'\nPhone: '+o.phone+'\nEmail: '+(o.email||'-')+'\nService: '+o.service+'\nWhen: '+o.when+'\nAddress/ZIP: '+o.address+'\nBest time: '+o.time+'\nNotes: '+(o.notes||'-')+'\n';if(o.year)b+='Vehicle: '+o.year+' '+o.vehicle+'\nCondition: '+o.condition+'\nTitle: '+o.title+'\n';if(o.items)b+='Items: '+o.items+'\n';if(o.equipment)b+='Equipment: '+o.equipment+'\nLength: '+o.length+'\n';if(o.crew)b+='Crew: '+o.crew+'\nHours: '+o.hours+'\nLabor notes: '+(o['labor-notes']||'-')+'\n';return b;}
 f.addEventListener('submit',async e=>{e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return}
 go.disabled=true;go.textContent='Sending…';m.className='msg';
 try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
 const d=await r.json();if(!d.success)throw 0;
-f.reset();m.className='msg ok';m.textContent='Request sent. We&rsquo;ll contact you shortly.'}
+f.reset();m.className='msg ok';m.textContent='Request sent. We&rsquo;ll contact you shortly.'
+const url='sms:+1'+TO+'?body='+encodeURIComponent(smsBody());try{window.open(url,'_blank');}catch(x){}}
 catch(x){m.className='msg err';m.textContent='That didn&rsquo;t send. Please call or text 210-748-9759 instead.'}
 go.disabled=false;go.textContent='Send Request'});
 </script></body></html>
