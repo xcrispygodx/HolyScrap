@@ -1,5 +1,5 @@
 /* ============================================================
-   Holy Scrap — Simple Clean Theme
+   Holy Scrap — Image-First Layout
    Palette: near-black #0a0705, espresso surfaces, rich gold
    ============================================================ */
 :root {
@@ -13,7 +13,7 @@
   --cream: #ece8e0;
   --muted: #bda884;
   --muted-2: #86745b;
-  --radius: 14px;
+  --radius: 12px;
   --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
   --maxw: 1100px;
 }
@@ -139,7 +139,7 @@ img { max-width: 100%; display: block; }
 }
 .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero — image first ---------- */
 .hero { position: relative; overflow: hidden; }
 .hero-inner {
   display: grid;
@@ -147,6 +147,12 @@ img { max-width: 100%; display: block; }
   gap: 3rem;
   align-items: center;
   padding: 5rem 0 6rem;
+}
+.hero-art { order: -1; }
+.frame--hero {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  height: auto;
 }
 .hero-title { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 1rem; }
 .hero-lead { font-size: 1.1rem; color: var(--muted); max-width: 34rem; margin-bottom: 1.5rem; }
@@ -158,8 +164,6 @@ img { max-width: 100%; display: block; }
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--gold-2);
 }
-.hero-art { display: flex; justify-content: center; }
-.frame { width: min(100%, 400px); aspect-ratio: 3/4; }
 
 /* ---------- Sections ---------- */
 .section { padding: 5rem 0; }
@@ -167,26 +171,61 @@ img { max-width: 100%; display: block; }
 .section-head { text-align: center; max-width: 42rem; margin: 0 auto 3rem; }
 .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
 
-.grid { display: grid; gap: 1.25rem; }
-.grid--3 { grid-template-columns: repeat(3, 1fr); }
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.6rem;
-  transition: transform 0.15s ease, border-color 0.2s ease;
+/* ---------- Wrap cards — image top, text flows ---------- */
+.wrap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 }
-.card:hover { transform: translateY(-3px); border-color: rgba(212, 168, 87, 0.5); }
-.card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
-.card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
-
-/* Steps */
-.step {
+.wrap-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 2rem 1.6rem 1.6rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.wrap-img {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.wrap-img img { width: 100%; height: 100%; object-fit: cover; }
+.wrap-copy {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.wrap-copy h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.wrap-copy p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+/* ---------- Step cards — image side by side with text ---------- */
+.step-wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.step-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.step-img img { width: 100%; height: 100%; object-fit: cover; }
+.step-copy {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
 }
 .step-num {
   font-family: "Rajdhani", serif;
@@ -194,12 +233,34 @@ img { max-width: 100%; display: block; }
   font-size: 1.3rem;
   color: var(--gold-2);
   display: inline-block;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
-.step h3 { font-size: 1rem; margin-bottom: 0.4rem; }
-.step p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.step-copy h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+.step-copy p { color: var(--muted); margin: 0; font-size: 0.9rem; }
 
-/* CTA */
+/* ---------- Service Area — large image, text wraps ---------- */
+.area-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.area-img {
+  position: relative;
+}
+.area-img img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.area-copy h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 0.75rem; }
+.area-copy p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; max-width: 32rem; }
+
+/* ---------- CTA ---------- */
 .cta {
   padding: 5rem 0;
   text-align: center;
@@ -233,15 +294,22 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero-inner { grid-template-columns: 1fr; text-align: center; padding-top: 3.5rem; padding-bottom: 3.5rem; }
-  .hero-actions, .hero__trust, .trust { justify-content: center; }
+  .hero-inner,
+  .wrap-grid,
+  .step-wrap,
+  .area-wrap,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-inner { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .hero-actions, .trust { justify-content: center; }
   .hero-lead { margin-inline: auto; }
-  .grid--3 { grid-template-columns: 1fr; }
+  .frame--hero { aspect-ratio: 3 / 4; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .frame { width: min(100%, 300px); margin: 0 auto; }
 }
 @media (max-width: 600px) {
   .hero-actions { flex-direction: column; }
   .btn--lg { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; }
+  .area-wrap { gap: 1.5rem; }
 }
