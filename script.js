@@ -19,12 +19,12 @@ function initCube() {
 
   // Target orientation (rotateX, rotateY) that brings each face to the front.
   var faces = [
-    { rx: 0, ry: 0, label: "Emblem" },
+    { rx: 0, ry: 0, label: "Full artwork" },
     { rx: 0, ry: -90, label: "Wordmark" },
-    { rx: 0, ry: -180, label: "The craft" },
-    { rx: 0, ry: 90, label: "The care" },
-    { rx: -90, ry: 0, label: "The promise" },
-    { rx: 90, ry: 0, label: "The creed" }
+    { rx: 0, ry: -180, label: "The crest" },
+    { rx: 0, ry: 90, label: "Flourish" },
+    { rx: -90, ry: 0, label: "Flourish" },
+    { rx: 90, ry: 0, label: "Crest detail" }
   ];
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
