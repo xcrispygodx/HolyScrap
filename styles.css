@@ -1,5 +1,5 @@
 /* ============================================================
-   Holy Scrap — Image-First Layout
+   Holy Scrap — Clean Image-First Theme
    Palette: near-black #0a0705, espresso surfaces, rich gold
    ============================================================ */
 :root {
@@ -128,7 +128,7 @@ img { max-width: 100%; display: block; }
 .nav__links a { transition: color 0.15s ease; }
 .nav__links a:hover { color: var(--gold-2); }
 
-/* ---------- Frame ---------- */
+/* ---------- Frame (no cropping — object-fit contain) ---------- */
 .frame {
   position: relative;
   border: 1px solid var(--line);
@@ -137,9 +137,15 @@ img { max-width: 100%; display: block; }
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
 
-/* ---------- Hero — image first ---------- */
+/* ---------- Hero — portrait image + text ---------- */
 .hero { position: relative; overflow: hidden; }
 .hero-inner {
   display: grid;
@@ -150,9 +156,8 @@ img { max-width: 100%; display: block; }
 }
 .hero-art { order: -1; }
 .frame--hero {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 2 / 3; /* holyscrap.jpeg is 832x1248 */
   width: 100%;
-  height: auto;
 }
 .hero-title { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 1rem; }
 .hero-lead { font-size: 1.1rem; color: var(--muted); max-width: 34rem; margin-bottom: 1.5rem; }
@@ -171,37 +176,21 @@ img { max-width: 100%; display: block; }
 .section-head { text-align: center; max-width: 42rem; margin: 0 auto 3rem; }
 .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
 
-/* ---------- Wrap cards — image top, text flows ---------- */
-.wrap-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-.wrap-card {
+/* ---------- Cards (no images — clean text only) ---------- */
+.grid { display: grid; gap: 1.25rem; }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
+  padding: 1.6rem;
+  transition: transform 0.15s ease, border-color 0.2s ease;
 }
-.wrap-img {
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-.wrap-img img { width: 100%; height: 100%; object-fit: cover; }
-.wrap-copy {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-.wrap-copy h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
-.wrap-copy p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.card:hover { transform: translateY(-3px); border-color: rgba(212, 168, 87, 0.5); }
+.card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
 
-/* ---------- Step cards — image side by side with text ---------- */
+/* ---------- Step cards — landscape images (16:9) ---------- */
 .step-wrap {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -217,11 +206,17 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
 }
 .step-img {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9; /* scrap-to-cash.jpg and service-area.jpg are 1280x720 */
   overflow: hidden;
   border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
 }
-.step-img img { width: 100%; height: 100%; object-fit: cover; }
+.step-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .step-copy {
   padding: 1.5rem;
   display: flex;
@@ -238,21 +233,19 @@ img { max-width: 100%; display: block; }
 .step-copy h3 { font-size: 1rem; margin-bottom: 0.4rem; }
 .step-copy p { color: var(--muted); margin: 0; font-size: 0.9rem; }
 
-/* ---------- Service Area — large image, text wraps ---------- */
+/* ---------- Service Area — landscape image (16:9) ---------- */
 .area-wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   align-items: center;
 }
-.area-img {
-  position: relative;
-}
 .area-img img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -295,7 +288,7 @@ img { max-width: 100%; display: block; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hero-inner,
-  .wrap-grid,
+  .grid--3,
   .step-wrap,
   .area-wrap,
   .footer-grid {
@@ -304,7 +297,7 @@ img { max-width: 100%; display: block; }
   .hero-inner { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .hero-actions, .trust { justify-content: center; }
   .hero-lead { margin-inline: auto; }
-  .frame--hero { aspect-ratio: 3 / 4; }
+  .frame--hero { aspect-ratio: 2 / 3; width: min(100%, 300px); margin: 0 auto; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
