@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs
+*.log
+
+# Env / secrets (Stripe keys, etc.)
+.env
+.env.*
+!.env.example

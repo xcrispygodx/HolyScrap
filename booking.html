@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book an Appointment — Holy Scrap</title>
+  <meta name="description" content="Book a Holy Scrap junk pickup appointment. Choose your service, date, and arrival window in under a minute." />
+  <link rel="icon" href="assets/logo-emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Holy Scrap home">
+        <img src="assets/logo-emblem.png" alt="Holy Scrap emblem" class="brand__mark" />
+        <span class="brand__name">Holy Scrap</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#why">Why Us</a>
+        <a href="index.html#process">How It Works</a>
+      </nav>
+      <a href="booking.html" class="btn btn--gold nav__cta">Book a Pickup</a>
+    </div>
+  </header>
+
+  <main class="booking">
+    <div class="container booking__inner">
+      <div class="booking__intro">
+        <p class="eyebrow">Appointments</p>
+        <h1 class="booking__title">Book your pickup</h1>
+        <p class="booking__lead">
+          Tell us what needs to go and when. We'll confirm by text and give you an
+          upfront price before the crew arrives. No payment is collected until the
+          job is done.
+        </p>
+        <img src="assets/logo-emblem.png" alt="Holy Scrap seal" class="booking__seal" />
+      </div>
+
+      <form class="booking__form" id="booking-form" novalidate>
+        <fieldset class="fs">
+          <legend>1. What are we hauling?</legend>
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="service" value="Furniture & Mattresses" required />
+              <span>Furniture &amp; Mattresses</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="Appliances" />
+              <span>Appliances</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="Yard & Green Waste" />
+              <span>Yard &amp; Green Waste</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="Construction Debris" />
+              <span>Construction Debris</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="Garage & Estate Cleanout" />
+              <span>Garage / Estate Cleanout</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="Other / Not Sure" />
+              <span>Other / Not Sure</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend>2. When works for you?</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+            <div class="field">
+              <label for="window">Arrival window</label>
+              <select id="window" name="window" required>
+                <option value="" selected disabled>Choose a window</option>
+                <option>8:00 – 10:00 AM</option>
+                <option>10:00 AM – 12:00 PM</option>
+                <option>12:00 – 2:00 PM</option>
+                <option>2:00 – 4:00 PM</option>
+                <option>4:00 – 6:00 PM</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend>3. Your details</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="address">Pickup address</label>
+            <input type="text" id="address" name="address" autocomplete="street-address" required />
+          </div>
+          <div class="field">
+            <label for="notes">Notes <span class="muted">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Gate code, stairs, large items, etc."></textarea>
+          </div>
+        </fieldset>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn--gold btn--lg btn--block">
+          Request Appointment
+        </button>
+        <p class="form-foot">
+          No payment now. We'll confirm your window and price by text first.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year"></span> Holy Scrap. All rights reserved.</p>
+      <nav class="footer__nav">
+        <a href="index.html">Home</a>
+        <a href="payment.html">Pay a Balance</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
